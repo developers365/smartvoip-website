@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the SITS SmartVoIP website. Edit this file and help.md, then run: python3 tools/build.py
 Needs: pip install markdown"""
-import html, pathlib, re, sys
+import hashlib, html, pathlib, re, sys
 import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -9,6 +9,8 @@ SITE = 'https://smartvoip.pk'
 WA = 'https://wa.me/923207246862'
 NAV = [('products', 'Products'), ('features', 'Features'), ('help', 'Help'), ('contact', 'Contact')]
 pages = []
+# changes with the file, so that browsers never pair a new page with an old style sheet
+CSS = hashlib.md5((ROOT / 'assets/site.css').read_bytes()).hexdigest()[:8]
 
 
 def page(path, title, desc, body, robots=''):
@@ -31,7 +33,7 @@ def page(path, title, desc, body, robots=''):
 {canon}
 <link rel="icon" href="{{R}}favicon.ico">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
-<link rel="stylesheet" href="{{R}}assets/site.css">
+<link rel="stylesheet" href="{{R}}assets/site.css?v={CSS}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

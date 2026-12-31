@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First setup, step by step | SmartVoIP-PBX help</title>
+<meta name="description" content="From a new SmartVoIP-PBX to your first call.">
+<meta property="og:title" content="First setup, step by step | SmartVoIP-PBX help">
+<meta property="og:description" content="From a new SmartVoIP-PBX to your first call.">
+<meta property="og:site_name" content="SITS SmartVoIP">
+<meta name="theme-color" content="#1761a0">
+<link rel="canonical" href="https://smartvoip.pk/help/getting-started/">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="SITS SmartVoIP home"><img src="../../assets/emblem.svg" alt="" width="44" height="44"><span>SITS<img src="../../assets/word.svg" alt="SmartVoIP" width="153" height="19"></span></a>
+    <nav aria-label="Main"><a href="../../products/">Products</a><a href="../../features/">Features</a><a href="../../help/" aria-current="page">Help</a><a href="../../contact/">Contact</a></nav>
+    <a class="btn line" href="https://wa.me/923207246862">WhatsApp us</a>
+  </div>
+</header>
+<main id="main">
+<section class="page"><div class="wrap help"><details class="toc"><summary>All help topics</summary><h2>Start here</h2><ul><li><a href="../../help/getting-started/" aria-current="page">First setup, step by step</a></li><li><a href="../../help/phones/">Connect a phone</a></li><li><a href="../../help/calling/">Using your phone</a></li><li><a href="../../help/security-checklist/">Security checklist</a></li><li><a href="../../help/troubleshooting/">Solve a problem</a></li><li><a href="../../help/ai-assistant/">AI assistant</a></li><li><a href="../../help/connect-offices/">Connect two offices</a></li></ul><h2>Telephony</h2><ul><li><a href="../../help/extensions/">Extensions</a></li><li><a href="../../help/call-queues/">Call queues</a></li><li><a href="../../help/ivr-menu/">IVR menu</a></li><li><a href="../../help/conference-rooms/">Conferences</a></li><li><a href="../../help/sound-files/">Sound files</a></li><li><a href="../../help/call-detail-records/">Call history</a></li></ul><h2>Routing</h2><ul><li><a href="../../help/providers/">Telephony providers</a></li><li><a href="../../help/incoming-routes/">Incoming routes</a></li><li><a href="../../help/outbound-routes/">Outgoing routes</a></li><li><a href="../../help/off-work-times/">Off-work times</a></li></ul><h2>Modules</h2><ul><li><a href="../../help/pbx-extension-modules/">Module marketplace</a></li><li><a href="../../help/dialplan-applications/">Dialplan applications</a></li></ul><h2>Maintenance</h2><ul><li><a href="../../help/update/">PBX update</a></li><li><a href="../../help/update-lxc/">Update a container</a></li><li><a href="../../help/system-diagnostic/">System logs</a></li><li><a href="../../help/storage/">Storage</a></li><li><a href="../../help/restart/">Restart</a></li></ul><h2>Network and firewall</h2><ul><li><a href="../../help/network/">Network interfaces</a></li><li><a href="../../help/firewall/">Network firewall</a></li><li><a href="../../help/fail2-ban/">Intrusion protection</a></li></ul><h2>System</h2><ul><li><a href="../../help/general-settings/">General settings</a></li><li><a href="../../help/time-settings/">Date and time</a></li><li><a href="../../help/mail-settings/">Mail and notifications</a></li><li><a href="../../help/asterisk-managers/">AMI access</a></li><li><a href="../../help/asterisk-rest-users/">ARI access</a></li><li><a href="../../help/custom-files/">System file customization</a></li><li><a href="../../help/api-keys/">API keys</a></li><li><a href="../../help/licensing/">Licences</a></li></ul></details>
+<article><h1>First setup, step by step</h1><p class="lead">From a new SmartVoIP-PBX to your first call.</p><div class="prose" style="margin-top:2rem"><p>You need a computer on the same office network as the PBX. Do the steps in this order, because each one uses the one before it.</p>
+<ol>
+<li><strong>Open the web page of the PBX.</strong> In a browser, enter <code>https://</code> and the PBX address, for example <code>https://192.168.1.10</code>. The browser warns about the certificate because the PBX made it itself. On your own office network you can continue.</li>
+<li><strong>Sign in and change the password.</strong> Use the login from your installer. The PBX asks for a new password straight away.</li>
+<li><strong>Set the time.</strong> Open <a href="../../help/time-settings/">Date and time</a> and choose <code>Asia/Karachi</code>. Office hours and call reports depend on it.</li>
+<li><strong>Add your staff.</strong> Create an <a href="../../help/extensions/">extension</a> for each person.</li>
+<li><strong>Connect the phones.</strong> See <a href="../../help/phones/">Connect a phone</a>. Call from one extension to another to test.</li>
+<li><strong>Add your phone line.</strong> Create a <a href="../../help/providers/">telephony provider</a>.</li>
+<li><strong>Allow outgoing calls.</strong> Add an <a href="../../help/outbound-routes/">outgoing route</a>.</li>
+<li><strong>Decide who answers.</strong> Add an <a href="../../help/incoming-routes/">incoming route</a>, then a <a href="../../help/ivr-menu/">voice menu</a> or a <a href="../../help/call-queues/">queue</a> if you want one.</li>
+<li><strong>Set office hours.</strong> Use <a href="../../help/off-work-times/">Off-work times</a>.</li>
+<li><strong>Protect the system.</strong> Go through the <a href="../../help/security-checklist/">security checklist</a>.</li>
+</ol>
+<div class="note">
+<p>Remove the sample staff, queues, menu and "Demo provider" when your own are working.</p>
+</div></div>
+<p class="intro band">Still stuck? Call support on <a href="tel:+923271909400">0327-1909400</a> or <a href="../../contact/">contact us</a>.</p></article></div></section>
+<script>if(matchMedia('(min-width:861px)').matches)document.querySelector('.toc').open=true</script>
+</main>
+<footer>
+  <div class="wrap">
+    <ul><li><a href="../../products/pbx/">SmartVoIP-PBX</a></li><li><a href="../../products/cc/">SmartVoIP-CC</a></li><li><a href="../../products/cloud/">SmartVoIP-Cloud</a></li><li><a href="../../products/mobile/">SmartVoIP-Mobile</a></li><li><a href="../../products/connect/">SmartVoIP-Connect</a></li><li><a href="../../products/enterprise/">SmartVoIP-Enterprise</a></li></ul>
+    <p>SITS SmartVoIP is a brand of <a href="https://sits.com.pk">Smart IT Solutions</a>, Sialkot, Pakistan.</p>
+    <p>SmartVoIP-PBX is based on MikoPBX and includes other open-source software under the GNU General Public License. Customers can request the source code from <a href="mailto:sales@sits.com.pk">sales@sits.com.pk</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

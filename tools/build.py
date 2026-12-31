@@ -37,7 +37,7 @@ def page(path, title, desc, body, robots=''):
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="{{R}}" aria-label="SITS SmartVoIP home"><img src="{{R}}assets/emblem.svg" alt="" width="44" height="44"><span>SITS<img src="{{R}}assets/word.svg" alt="SmartVoIP" width="153" height="19"></span></a>
+    <a class="brand" href="{{R}}" aria-label="SITS SmartVoIP home"><img src="{{R}}assets/logo.png" alt="SmartVoIP PBX" width="159" height="54"></a>
     <nav aria-label="Main">{nav}</nav>
     <a class="btn line" href="{WA}">WhatsApp us</a>
   </div>

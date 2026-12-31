@@ -16,9 +16,7 @@ section{padding-block:clamp(3.5rem,8vw,6rem)}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
 header .wrap{display:flex;align-items:center;gap:1.75rem;min-height:4.5rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-right:auto}
-.brand>img{height:44px;width:44px}
-.brand span{display:grid;gap:3px;color:var(--blue);font-weight:600;font-size:.82rem;line-height:1;letter-spacing:.02em}
-.brand span img{height:19px;width:153px}
+.brand img{height:54px;width:auto;display:block}
 nav{display:flex;gap:1.5rem}
 nav a{color:var(--ink);text-decoration:none;font-size:1rem}
 nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:.35em}
@@ -83,7 +81,7 @@ footer p+p{margin-top:.5rem}
  .years{grid-template-columns:1fr;gap:1.25rem}
  .btn{padding:.7rem 1rem}
 }
-@media (max-width:420px){.brand>img{height:36px;width:36px}.brand span img{height:15px;width:121px}header .wrap{gap:.75rem}}
+@media (max-width:420px){.brand img{height:46px}header .wrap{gap:.75rem}}
 
 /* inner pages */
 nav a[aria-current]{color:var(--blue);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}

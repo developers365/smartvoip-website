@@ -12,7 +12,7 @@ You need a computer on the same office network as the PBX. Do the steps in this 
 9. **Set office hours.** Use [Off-work times](help:off-work-times).
 10. **Protect the system.** Go through the [security checklist](help:security-checklist).
 
-> Remove the sample staff, queues, menu and "Demo provider" when your own are working.
+> Change or remove the sample staff, queues and menu when your own are working. The sample greeting is in English, and an Urdu one is under [Sound files](help:sound-files).
 
 @@ phones | Start here | Connect a phone | Desk phones, computers and mobiles.
 Any phone or app that supports SIP can be an extension.
@@ -329,6 +329,141 @@ Modules add functions to the PBX. The marketplace belongs to MIKO, the makers of
 
 You can also install a module from a file with **Upload new module**. Use only files from a source you trust, because a module has full control of the PBX. Ask us before adding one to a system we support.
 
+@@ call-control | Modules | Call control | Block callers, route important callers, page the office and listen to calls.
+Call control is a SmartVoIP module. If you don't see **Modules → Call control**, ask us for the file, then add it under **Modules → Module marketplace → Upload new module** and switch it on. It needs no licence and no internet connection.
+
+![call-control](Numbers that are blocked, and callers who go to a chosen person)
+
+## Block a caller
+
+1. Open **Modules → Call control** and click **Add a number**.
+2. Enter the number. `0300 1234567`, `923001234567` and `+92 300 1234567` count as the same number.
+3. Choose **Block** and click **Save**.
+
+- Put `*` at the end to block every number with the same beginning, for example `0310*`.
+- **Always let through** makes an exception for one number.
+- **Recent callers** lists the last callers, with a **Block** button.
+- **Block a list** takes many numbers at once.
+- Under **Settings** you choose what a blocked caller hears, and whether to block callers who hide their number.
+
+## Send a caller to a chosen person
+
+Choose **Send to** instead of **Block**, then choose the extension, queue or menu. If nobody answers in the time you set, the call follows the normal [incoming route](help:incoming-routes). Turn on **Also outside working hours** for callers who may always reach you.
+
+## Page the office
+
+1. On the **Paging** tab, click **Add a group**.
+2. Enter a name and a code, such as `*55`, and choose the phones.
+3. Dial the code from any extension and speak after the beep.
+
+Free phones answer by themselves on the loudspeaker. Phones that are in a call are left alone. A page ends after five minutes at the latest.
+
+### Let the desk phones answer by themselves
+
+The PBX marks a page with the text `Auto Answer`. Each phone must be told to answer such a call.
+
+For **Polycom VVX** phones, such as the VVX 411, save this as `paging.cfg` and import it in the phone's web page under **Utilities → Import & Export Configuration**:
+
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <PHONE_CONFIG>
+      <ALL voIpProt.SIP.alertInfo.1.value="Auto Answer"
+           voIpProt.SIP.alertInfo.1.class="autoAnswer" />
+    </PHONE_CONFIG>
+
+Use `ringAutoAnswer` in place of `autoAnswer` if the phone should ring once first. Other brands have a setting called auto answer, intercom or paging.
+
+Most mobile apps don't answer by themselves. They ring for 15 seconds, and you can answer to hear the announcement. Leave mobiles out of the group if that disturbs people.
+
+## Listen to calls
+
+Listening is off until you switch it on.
+
+1. On the **Settings** tab, turn on **Supervisors may listen to calls**.
+2. On the **Listening** tab, add a supervisor and choose whom he may listen to.
+3. The supervisor dials `*56` and the extension, for example `*56201`.
+
+The two people in the call hear nothing of it. If you also allow a supervisor to speak to the extension, he dials `*57201`. Then the employee hears him and the customer doesn't.
+
+Every use, and every refused attempt, is written to the **Log** tab.
+
+> Tell your staff that calls may be listened to, and your callers where the law asks for it. Ask your lawyer if you are not sure.
+
+@@ auto-dialer | Modules | Call centre and auto dialer | Call a list of people and show your agents who is on the line.
+The call centre module belongs to [SmartVoIP-CC](page:products/cc). It calls the people on your list, connects them to free agents and opens the customer in your CRM.
+
+> Call only people who may be called. PTA's rules on unsolicited calls apply in Pakistan, with the Do Not Call Register. Find out before you start whether your company must register as a telemarketer.
+
+## Before you start
+
+1. Make a [queue](help:call-queues) with your agents.
+2. Make an [outgoing route](help:outbound-routes) that can reach the numbers on your list.
+3. Ask your phone company how many calls your line allows at the same time.
+
+## Run a campaign
+
+![auto-dialer](A campaign and the results of its calls)
+
+1. Open **Modules → Call centre** and click **New campaign**.
+2. Enter a name and choose the queue that talks to the customers.
+3. Choose how to call. See the table below.
+4. Set the number of calls at the same time, the tries per number and the calling hours, then click **Save**.
+5. Click the people button, paste your list or choose a CSV file, and click **Add people**. Each line holds number, name and information for the agent.
+6. Click the green start button.
+
+| How to call | What happens | Good for |
+|---|---|---|
+| Customer first | The dialer calls the customer. When he answers, a free agent gets the call | Many short calls |
+| Agent first | The agent's phone rings, then the customer is called | Fewer, important calls. The customer never waits |
+
+The dialer never starts more calls than there are free agents or lines. A number that was busy or not answered is tried again later. You can also send the customers to a [voice menu](help:ivr-menu), for example to play a reminder.
+
+**Download results** gives you a file with the result of every number.
+
+## People who don't want to be called
+
+Add their numbers on the **Do not call** tab. No campaign calls them. When an agent chooses **Do not call again**, the number is added by itself. The PBX doesn't know PTA's register, so take those numbers out of your list yourself.
+
+## The agent screen
+
+![agent-screen](What an agent sees during a campaign call)
+
+1. On the **Agents** tab, choose an extension and click **Make the address**.
+2. Send the address to that agent only. It works like a password.
+3. The agent opens it in a browser and clicks **Start work**.
+
+The screen shows who is calling, for ordinary calls too. After a campaign call the agent chooses a result, writes a note or sets a time to call back. **Take a break** stops calls from the queues and campaigns.
+
+The agent's computer must be able to open the PBX on the network. If the [firewall](help:firewall) blocks it, allow web access for the agents' network.
+
+## Connect your CRM
+
+Everything is on the **CRM** tab. You can use one part or all three.
+
+| Part | What it does | What your CRM needs |
+|---|---|---|
+| Customer page | Opens the customer in a second browser tab when the phone rings | A web address that finds a customer by phone number |
+| Name search | Shows the customer's name to the agent | An address that answers in JSON |
+| Call messages | Tells the CRM when a call rings, is answered and ends, and what the agent chose | An address that accepts JSON messages |
+
+These parts go into the addresses: `{number}` is 03001234567, `{intl}` is 923001234567, `{last9}` is 001234567 and `{id}` is the customer's id from the name search.
+
+### Example: Dolibarr
+
+| Field | Value |
+|---|---|
+| Address of the customer page | `https://crm.example.com/societe/card.php?socid={id}` |
+| Address of the search | `https://crm.example.com/api/index.php/thirdparties?limit=1&sqlfilters=(t.phone:like:'%25{last9}')` |
+| Name of the key header | `DOLAPIKEY` |
+| Key | The API key of a Dolibarr user who may only read third parties |
+| Place of the name | `0.name` |
+| Place of the customer id | `0.id` |
+
+Numbers in Dolibarr must be stored without spaces for this search. Without the name search, use `https://crm.example.com/societe/list.php?search_all={last9}` as the customer page.
+
+### For your programmer
+
+Messages are sent as JSON with POST. `event` is `ringing`, `answered`, `ended` or `outcome`. The header `X-SmartVoIP-Signature` holds `sha256=` and the HMAC-SHA256 of the message, made with your secret.
+
 @@ dialplan-applications | Modules | Dialplan applications | Your own call programs, for experts.
 A dialplan application is a small program with its own number, written in PHP or Asterisk dialplan. For example, it could read out an order status.
 
@@ -440,7 +575,7 @@ Three digits for extensions are enough for up to about 900 people. Use four digi
 
 @@ time-settings | System | Date and time | Time zone and clock.
 1. Open **System → Date and time**.
-2. Choose `Asia/Karachi` as the timezone.
+2. The timezone is `Asia/Karachi`. Change it only for an office abroad.
 3. Keep the NTP servers if the PBX has internet access. They keep the clock right.
 4. Without internet access, turn on **Adjust time manually** and set the time, or enter a time server on your own network.
 

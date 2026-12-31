@@ -94,12 +94,15 @@ PRODUCTS = {
 <h2>Managed in a web browser</h2><p>Your administrator adds staff, changes greetings and checks calls on a simple web page. Every page has a <a href="{{R}}help/">help guide</a>.</p>
 <figure class="shot"><img src="{{R}}assets/screens/ivr-menu-modify.webp" alt="SmartVoIP-PBX web page for a voice menu, with fields for the greeting and the keys callers press" width="1280" height="800" loading="lazy"><figcaption>Setting up a voice menu in SmartVoIP-PBX</figcaption></figure>'''),
     'cc': dict(name='CC', tag='Call centre',
-        short='Queues, voice menus and call recording for your agents, with SIP trunks for international dialling. Made for new call centres that want to avoid a large investment.',
+        short='Queues, an auto dialer and a CRM connection for your agents, with SIP trunks for international dialling. Made for new call centres that want to avoid a large investment.',
         lead='Everything your agents need to take and make calls, without the large investment of a traditional call centre system.',
         fit=['New call centres that want to start small', 'Sales, order and support teams that share incoming calls', 'Call centres that work with customers abroad'],
         body=f'''<h2>For incoming calls</h2>{ul(['Callers hear music and announcements while they wait for a free agent', 'You choose who rings next: everyone, in turn, or the agent who has waited longest', 'Agents get a short rest after each call before the next one', 'Long waits go to a supervisor or another number'])}
-<h2>For outgoing calls</h2>{ul(['SIP trunks for international dialling', 'More than one trunk, with rules for which calls use which', 'Connections for your CRM or dialler through standard interfaces'])}
-<h2>For supervisors</h2>{ul(['Recordings of the calls you choose to record', 'A searchable history of every call', 'Missed-call emails, so nobody is forgotten'])}
+<h2>For outgoing calls</h2>{ul(['SIP trunks for international dialling', 'More than one trunk, with rules for which calls use which', 'An auto dialer that calls the people on your list and connects them to free agents', 'Tries busy and unanswered numbers again, only in the hours you choose', 'A do-not-call list that every campaign respects'])}
+<h2>For your agents</h2>{ul(['A screen in the browser that shows who is calling', 'Your CRM opens at the right customer when the call arrives', 'A result, a note or a time to call back, saved with one click'])}
+<figure class="shot"><img src="{{R}}assets/screens/agent-screen.webp" alt="Agent screen with the name and number of the customer, the campaign and buttons for the result of the call" width="1280" height="800" loading="lazy"><figcaption>The agent screen during a campaign call</figcaption></figure>
+<p>The dialer and the CRM connection are explained in the guide <a href="{{R}}help/auto-dialer/">Call centre and auto dialer</a>.</p>
+<h2>For supervisors</h2>{ul(['Listening to calls, for the supervisors you name', 'Recordings of the calls you choose to record', 'A searchable history of every call', 'Missed-call emails, so nobody is forgotten'])}
 <p>We ran a call centre over VoIP ourselves in 2008, with SIP trunk lines from the US. We can advise you on lines, headsets, internet and seating as well as on the software.</p>
 <div class="note"><p><strong>Licence:</strong> call centres and international calling are regulated in Pakistan. Check which registration your business needs with PTA and PSEB before you start.</p></div>'''),
     'cloud': dict(name='Cloud', tag='PBX hosted for you',
@@ -153,22 +156,30 @@ FEATURES = [
         ('Call queues', 'Callers wait for the next free person, with music and announcements.', 'call-queues'),
         ('Incoming routes', 'Each phone line or number goes to its own person, menu or queue.', 'incoming-routes'),
         ('Office hours and holidays', 'At night and on holidays, callers hear a message or reach another number.', 'off-work-times'),
+        ('Call blocking', 'Unwanted callers are refused, one number or a whole range.', 'call-control'),
+        ('Routes for important callers', 'Your best customers go straight to the person you choose.', 'call-control'),
         ('Call forwarding', 'Calls move on when a phone is busy, not answered or switched off.', 'extensions'),
         ('Voicemail to email', 'Messages arrive in your inbox.', 'mail-settings')]),
     ('During a call', [
         ('Call transfer', 'Pass a caller to a colleague, with or without speaking first.', 'calling'),
         ('Call parking', 'Park the call here and collect it from another phone.', 'calling'),
         ('Call pickup', 'Answer a colleague’s ringing phone from your own.', 'calling'),
+        ('Paging', 'Dial a code and speak through the loudspeakers of your desk phones.', 'call-control'),
         ('Conferences', 'Several people talk in one room, protected by a PIN.', 'conference-rooms'),
         ('Music on hold', 'Callers hear your own music or message.', 'sound-files'),
         ('Encrypted calls', 'Phones that support TLS can use an encrypted connection.', 'phones')]),
     ('For the manager', [
         ('Call recording', 'Record everyone, or only the people you choose.', 'extensions'),
         ('Call history', 'Search every call and play its recording.', 'call-detail-records'),
+        ('Listening to calls', 'Supervisors you name can listen, and every use is logged.', 'call-control'),
         ('Missed-call emails', 'Know who called, and call them back.', 'mail-settings'),
         ('Choice of phone lines', 'Send each type of call through the line you prefer.', 'outbound-routes'),
         ('Links between offices', 'Dial other branches by extension number.', 'connect-offices'),
         ('AI assistant', 'Ask questions such as “Who called and didn’t get through?”', 'ai-assistant')]),
+    ('For a call centre (SmartVoIP-CC)', [
+        ('Auto dialer', 'Calls the people on your list and connects them to free agents.', 'auto-dialer'),
+        ('Agent screen', 'Shows who is on the line, and records the result of the call.', 'auto-dialer'),
+        ('CRM connection', 'Opens the customer in your CRM when the call arrives.', 'auto-dialer')]),
     ('For your IT person', [
         ('Web management', 'Everything is set in a browser, in 26 languages.', 'getting-started'),
         ('Firewall', 'Only the networks you choose can reach the PBX.', 'firewall'),

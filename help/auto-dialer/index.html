@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call centre and auto dialer | SmartVoIP-PBX help</title>
+<meta name="description" content="Call a list of people and show your agents who is on the line.">
+<meta property="og:title" content="Call centre and auto dialer | SmartVoIP-PBX help">
+<meta property="og:description" content="Call a list of people and show your agents who is on the line.">
+<meta property="og:site_name" content="SITS SmartVoIP">
+<meta name="theme-color" content="#1761a0">
+<link rel="canonical" href="https://smartvoip.pk/help/auto-dialer/">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css?v=296b237a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="SITS SmartVoIP home"><img src="../../assets/logo.svg" alt="SmartVoIP" width="132" height="54"></a>
+    <nav aria-label="Main"><a href="../../products/">Products</a><a href="../../features/">Features</a><a href="../../help/" aria-current="page">Help</a><a href="../../contact/">Contact</a></nav>
+    <a class="btn line" href="https://wa.me/923207246862">WhatsApp us</a>
+  </div>
+</header>
+<main id="main">
+<section class="page"><div class="wrap help"><details class="toc"><summary>All help topics</summary><h2>Start here</h2><ul><li><a href="../../help/getting-started/">First setup, step by step</a></li><li><a href="../../help/phones/">Connect a phone</a></li><li><a href="../../help/calling/">Using your phone</a></li><li><a href="../../help/security-checklist/">Security checklist</a></li><li><a href="../../help/troubleshooting/">Solve a problem</a></li><li><a href="../../help/ai-assistant/">AI assistant</a></li><li><a href="../../help/connect-offices/">Connect two offices</a></li></ul><h2>Telephony</h2><ul><li><a href="../../help/extensions/">Extensions</a></li><li><a href="../../help/call-queues/">Call queues</a></li><li><a href="../../help/ivr-menu/">IVR menu</a></li><li><a href="../../help/conference-rooms/">Conferences</a></li><li><a href="../../help/sound-files/">Sound files</a></li><li><a href="../../help/call-detail-records/">Call history</a></li></ul><h2>Routing</h2><ul><li><a href="../../help/providers/">Telephony providers</a></li><li><a href="../../help/incoming-routes/">Incoming routes</a></li><li><a href="../../help/outbound-routes/">Outgoing routes</a></li><li><a href="../../help/off-work-times/">Off-work times</a></li></ul><h2>Modules</h2><ul><li><a href="../../help/pbx-extension-modules/">Module marketplace</a></li><li><a href="../../help/call-control/">Call control</a></li><li><a href="../../help/auto-dialer/" aria-current="page">Call centre and auto dialer</a></li><li><a href="../../help/dialplan-applications/">Dialplan applications</a></li></ul><h2>Maintenance</h2><ul><li><a href="../../help/update/">PBX update</a></li><li><a href="../../help/update-lxc/">Update a container</a></li><li><a href="../../help/system-diagnostic/">System logs</a></li><li><a href="../../help/storage/">Storage</a></li><li><a href="../../help/restart/">Restart</a></li></ul><h2>Network and firewall</h2><ul><li><a href="../../help/network/">Network interfaces</a></li><li><a href="../../help/firewall/">Network firewall</a></li><li><a href="../../help/fail2-ban/">Intrusion protection</a></li></ul><h2>System</h2><ul><li><a href="../../help/general-settings/">General settings</a></li><li><a href="../../help/time-settings/">Date and time</a></li><li><a href="../../help/mail-settings/">Mail and notifications</a></li><li><a href="../../help/asterisk-managers/">AMI access</a></li><li><a href="../../help/asterisk-rest-users/">ARI access</a></li><li><a href="../../help/custom-files/">System file customization</a></li><li><a href="../../help/api-keys/">API keys</a></li><li><a href="../../help/licensing/">Licences</a></li></ul></details>
+<article><h1>Call centre and auto dialer</h1><p class="lead">Call a list of people and show your agents who is on the line.</p><div class="prose" style="margin-top:2rem"><p>The call centre module belongs to <a href="../../products/cc/">SmartVoIP-CC</a>. It calls the people on your list, connects them to free agents and opens the customer in your CRM.</p>
+<div class="note">
+<p>Call only people who may be called. PTA's rules on unsolicited calls apply in Pakistan, with the Do Not Call Register. Find out before you start whether your company must register as a telemarketer.</p>
+</div>
+<h2>Before you start</h2>
+<ol>
+<li>Make a <a href="../../help/call-queues/">queue</a> with your agents.</li>
+<li>Make an <a href="../../help/outbound-routes/">outgoing route</a> that can reach the numbers on your list.</li>
+<li>Ask your phone company how many calls your line allows at the same time.</li>
+</ol>
+<h2>Run a campaign</h2>
+<figure class="shot"><img src="../../assets/screens/auto-dialer.webp" alt="A campaign and the results of its calls" width="1280" height="800" loading="lazy"><figcaption>A campaign and the results of its calls</figcaption></figure>
+
+<ol>
+<li>Open <strong>Modules → Call centre</strong> and click <strong>New campaign</strong>.</li>
+<li>Enter a name and choose the queue that talks to the customers.</li>
+<li>Choose how to call. See the table below.</li>
+<li>Set the number of calls at the same time, the tries per number and the calling hours, then click <strong>Save</strong>.</li>
+<li>Click the people button, paste your list or choose a CSV file, and click <strong>Add people</strong>. Each line holds number, name and information for the agent.</li>
+<li>Click the green start button.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th scope="col">How to call</th>
+<th scope="col">What happens</th>
+<th scope="col">Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer first</td>
+<td>The dialer calls the customer. When he answers, a free agent gets the call</td>
+<td>Many short calls</td>
+</tr>
+<tr>
+<td>Agent first</td>
+<td>The agent's phone rings, then the customer is called</td>
+<td>Fewer, important calls. The customer never waits</td>
+</tr>
+</tbody>
+</table></div>
+<p>The dialer never starts more calls than there are free agents or lines. A number that was busy or not answered is tried again later. You can also send the customers to a <a href="../../help/ivr-menu/">voice menu</a>, for example to play a reminder.</p>
+<p><strong>Download results</strong> gives you a file with the result of every number.</p>
+<h2>People who don't want to be called</h2>
+<p>Add their numbers on the <strong>Do not call</strong> tab. No campaign calls them. When an agent chooses <strong>Do not call again</strong>, the number is added by itself. The PBX doesn't know PTA's register, so take those numbers out of your list yourself.</p>
+<h2>The agent screen</h2>
+<figure class="shot"><img src="../../assets/screens/agent-screen.webp" alt="What an agent sees during a campaign call" width="1280" height="800" loading="lazy"><figcaption>What an agent sees during a campaign call</figcaption></figure>
+
+<ol>
+<li>On the <strong>Agents</strong> tab, choose an extension and click <strong>Make the address</strong>.</li>
+<li>Send the address to that agent only. It works like a password.</li>
+<li>The agent opens it in a browser and clicks <strong>Start work</strong>.</li>
+</ol>
+<p>The screen shows who is calling, for ordinary calls too. After a campaign call the agent chooses a result, writes a note or sets a time to call back. <strong>Take a break</strong> stops calls from the queues and campaigns.</p>
+<p>The agent's computer must be able to open the PBX on the network. If the <a href="../../help/firewall/">firewall</a> blocks it, allow web access for the agents' network.</p>
+<h2>Connect your CRM</h2>
+<p>Everything is on the <strong>CRM</strong> tab. You can use one part or all three.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">What it does</th>
+<th scope="col">What your CRM needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer page</td>
+<td>Opens the customer in a second browser tab when the phone rings</td>
+<td>A web address that finds a customer by phone number</td>
+</tr>
+<tr>
+<td>Name search</td>
+<td>Shows the customer's name to the agent</td>
+<td>An address that answers in JSON</td>
+</tr>
+<tr>
+<td>Call messages</td>
+<td>Tells the CRM when a call rings, is answered and ends, and what the agent chose</td>
+<td>An address that accepts JSON messages</td>
+</tr>
+</tbody>
+</table></div>
+<p>These parts go into the addresses: <code>{number}</code> is 03001234567, <code>{intl}</code> is 923001234567, <code>{last9}</code> is 001234567 and <code>{id}</code> is the customer's id from the name search.</p>
+<h3>Example: Dolibarr</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address of the customer page</td>
+<td><code>https://crm.example.com/societe/card.php?socid={id}</code></td>
+</tr>
+<tr>
+<td>Address of the search</td>
+<td><code>https://crm.example.com/api/index.php/thirdparties?limit=1&amp;sqlfilters=(t.phone:like:'%25{last9}')</code></td>
+</tr>
+<tr>
+<td>Name of the key header</td>
+<td><code>DOLAPIKEY</code></td>
+</tr>
+<tr>
+<td>Key</td>
+<td>The API key of a Dolibarr user who may only read third parties</td>
+</tr>
+<tr>
+<td>Place of the name</td>
+<td><code>0.name</code></td>
+</tr>
+<tr>
+<td>Place of the customer id</td>
+<td><code>0.id</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Numbers in Dolibarr must be stored without spaces for this search. Without the name search, use <code>https://crm.example.com/societe/list.php?search_all={last9}</code> as the customer page.</p>
+<h3>For your programmer</h3>
+<p>Messages are sent as JSON with POST. <code>event</code> is <code>ringing</code>, <code>answered</code>, <code>ended</code> or <code>outcome</code>. The header <code>X-SmartVoIP-Signature</code> holds <code>sha256=</code> and the HMAC-SHA256 of the message, made with your secret.</p></div>
+<p class="intro band">Still stuck? Call support on <a href="tel:+923271909400">0327-1909400</a> or <a href="../../contact/">contact us</a>.</p></article></div></section>
+<script>if(matchMedia('(min-width:861px)').matches)document.querySelector('.toc').open=true</script>
+</main>
+<footer>
+  <div class="wrap">
+    <ul><li><a href="../../products/pbx/">SmartVoIP-PBX</a></li><li><a href="../../products/cc/">SmartVoIP-CC</a></li><li><a href="../../products/cloud/">SmartVoIP-Cloud</a></li><li><a href="../../products/mobile/">SmartVoIP-Mobile</a></li><li><a href="../../products/connect/">SmartVoIP-Connect</a></li><li><a href="../../products/enterprise/">SmartVoIP-Enterprise</a></li></ul>
+    <p>SITS SmartVoIP is a brand of <a href="https://sits.com.pk">Smart IT Solutions</a>, Sialkot, Pakistan.</p>
+    <p>SmartVoIP-PBX is based on MikoPBX and includes other open-source software under the GNU General Public License. Customers can request the source code from <a href="mailto:sales@sits.com.pk">sales@sits.com.pk</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

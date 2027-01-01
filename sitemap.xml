@@ -18,12 +18,14 @@
 <url><loc>https://smartvoip.pk/help/ai-assistant/</loc></url>
 <url><loc>https://smartvoip.pk/help/connect-offices/</loc></url>
 <url><loc>https://smartvoip.pk/help/extensions/</loc></url>
+<url><loc>https://smartvoip.pk/help/smart-dashboard/</loc></url>
 <url><loc>https://smartvoip.pk/help/call-queues/</loc></url>
 <url><loc>https://smartvoip.pk/help/ivr-menu/</loc></url>
 <url><loc>https://smartvoip.pk/help/conference-rooms/</loc></url>
 <url><loc>https://smartvoip.pk/help/sound-files/</loc></url>
 <url><loc>https://smartvoip.pk/help/call-detail-records/</loc></url>
 <url><loc>https://smartvoip.pk/help/providers/</loc></url>
+<url><loc>https://smartvoip.pk/help/fxo-gateway/</loc></url>
 <url><loc>https://smartvoip.pk/help/incoming-routes/</loc></url>
 <url><loc>https://smartvoip.pk/help/outbound-routes/</loc></url>
 <url><loc>https://smartvoip.pk/help/off-work-times/</loc></url>
@@ -33,6 +35,7 @@
 <url><loc>https://smartvoip.pk/help/dialplan-applications/</loc></url>
 <url><loc>https://smartvoip.pk/help/update/</loc></url>
 <url><loc>https://smartvoip.pk/help/update-lxc/</loc></url>
+<url><loc>https://smartvoip.pk/help/backup/</loc></url>
 <url><loc>https://smartvoip.pk/help/system-diagnostic/</loc></url>
 <url><loc>https://smartvoip.pk/help/storage/</loc></url>
 <url><loc>https://smartvoip.pk/help/restart/</loc></url>

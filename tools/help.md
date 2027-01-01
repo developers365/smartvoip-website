@@ -60,6 +60,17 @@ These keys work on every phone. Your administrator can change them in [General s
 
 If nobody answers a transfer with `##`, the call comes back to you.
 
+## A secretary calls for the boss
+
+The boss is extension 202 in this example.
+
+1. The secretary dials the customer and asks him to hold.
+2. She presses `##202`. The customer hears music, and the boss's phone rings.
+3. She tells the boss who is on the line.
+4. She hangs up. The boss and the customer are connected.
+
+If the boss doesn't want the call, he hangs up and the customer is back with the secretary. To hand the call over without speaking first, she presses `**202`. The **Transfer** key of a desk phone does the same as `##`.
+
 > **Emergency calls:** internet phones don't work during a power cut or when the network is down. Keep a charged mobile in the office for 1122 and 15.
 
 @@ security-checklist | Start here | Security checklist | Ten minutes that can save a large phone bill.
@@ -146,7 +157,7 @@ Each person who uses the phone system is an *employee* with an extension number.
 
 1. Open **Telephony → Extensions** and click **Add new employee**.
 2. Enter the name. The PBX suggests the next free number.
-3. Add the mobile number and email address if you want calls and messages to reach them there.
+3. Add the mobile number and email address if you want calls and messages to reach them there. Write the mobile number as you dial it, for example `03001234567`.
 4. Keep the generated **Password for SIP**.
 5. Click **Save**, then [connect the phone](help:phones).
 
@@ -169,6 +180,35 @@ On the **Routing settings** tab you can choose where a call goes when the phone:
 ## Add many people at once
 
 Use the arrow beside **Add new employee** to import a CSV file. Download the template there first.
+
+@@ smart-dashboard | Telephony | Dashboard | See every call, and listen, join, take over or disconnect.
+The dashboard belongs to the [Call control](help:call-control) module. Open **Telephony → Dashboard**. The calls are updated every two seconds.
+
+![smart-dashboard](Two calls that are going on, and the state of phones and lines)
+
+The top row shows the calls now, connected phones, working lines and today's calls. Below the calls you see whether each phone is free, ringing or in a call, and how busy the server is.
+
+## Allow someone to listen and join
+
+1. Open **Modules → Call control → Settings** and turn on **Supervisors may listen to calls**.
+2. On the **Listening** tab, add the supervisor's extension. Turn on **May also speak to the extension, join its calls and take them over** if he may do that.
+3. On the dashboard, choose this extension under **My phone**.
+
+## Use the buttons
+
+Your own phone rings when you click one of the first four buttons. Pick it up and you are connected.
+
+| Button | What happens |
+|---|---|
+| Listen | You hear both people. They don't hear you |
+| Whisper | Your employee hears you, the customer doesn't |
+| Join | All three of you hear each other |
+| Take over | You talk to the customer, and the employee is disconnected |
+| Disconnect | Ends the call. Click twice, so that it doesn't happen by mistake |
+
+Every use is written to the **Log** tab of Call control.
+
+> Everyone who can sign in to the web page of the PBX can use these buttons. Tell your staff that calls may be listened to, and your callers where the law asks for it.
 
 @@ call-queues | Telephony | Call queues | Let callers wait for the next free person.
 A queue has its own number. Calls to it ring the people you choose, and callers hear music while they wait.
@@ -262,7 +302,47 @@ Leave the advanced settings as they are unless the provider tells you to change 
 
 ## Connect PTCL and other landlines
 
-Landlines need an FXO gateway, a small box with sockets for the lines. The gateway connects to the PBX as a SIP provider. We can supply it and set it up.
+Landlines need an FXO gateway, a small box with sockets for the lines. The gateway connects to the PBX as a SIP provider. See [Landlines with a Dinstar gateway](help:fxo-gateway), or let us supply it and set it up.
+
+@@ fxo-gateway | Routing | Landlines with a Dinstar gateway | Connect PTCL lines through an FXO gateway.
+These steps are for the Dinstar DAG gateways with FXO ports. The menu names may differ a little on other models and versions. Keep the gateway and the PBX in the same office network, and never open the gateway to the internet.
+
+In this example the PBX is `192.168.1.10`, the gateway is `192.168.1.20` and the landline is `0524595511`. Use your own values.
+
+## On the gateway
+
+1. Connect the PTCL cable to an **FXO** port, not FXS, and the network cable to the network port.
+2. Open the web page of the gateway. Its address and login are on its label or in its manual. Change the password.
+3. Under **Network**, give it a fixed address.
+4. Under **Call & Routing → IP Trunk**, add the PBX: address `192.168.1.10`, port `5060`. Turn on the heartbeat if it is offered.
+5. Under **Port Group**, add the FXO ports of your landlines to one group.
+6. Under **Tel → IP/Tel Routing**, send calls from this port group to the trunk of the PBX.
+7. Under **IP → Tel Routing**, send calls from the trunk, with any prefix, to the port group.
+8. In the settings of each FXO port, set **Offhook Auto-Dial** to the number of this landline, `0524595511`. Without it, callers hear a second dial tone.
+9. Turn on caller ID detection for the FXO ports.
+10. Allow the codecs G.711A and G.711U, save, and restart the gateway.
+
+## On the PBX
+
+1. Open **Routing → Telephony providers → Connect SIP**. Name it "PTCL gateway".
+2. As **Account type**, choose the one without registration. Enter the address of the gateway, `192.168.1.20`, and port `5060`.
+3. Add an [incoming route](help:incoming-routes): choose this provider, enter `0524595511` as **Additional number (DID)** and choose who answers.
+4. Add an [outgoing route](help:outbound-routes) through this provider. With one gateway, "begins with `0`" covers mobiles and other cities. For local numbers without a code, add one for their first digit and length.
+5. Under [Network firewall](help:firewall), the office network must be allowed.
+
+## Test
+
+- Call the landline from a mobile. The person you chose must ring, with the caller's number on the screen.
+- Call a mobile from an extension.
+- Let the caller hang up first, and check that the line is free again after a few seconds.
+
+| Problem | What to check |
+|---|---|
+| Line stays busy after the caller hangs up | Busy tone detection of the FXO port. In Pakistan: 400 Hz, half a second on, half a second off |
+| No caller number | Caller ID must be active at PTCL. Try detection before and after the ring |
+| Echo or low sound | Run the impedance test of the FXO port, then change the gain in small steps |
+| Nothing arrives at the PBX | Address and port of the trunk, and the firewall of the PBX |
+| The call rings at the wrong place | The Offhook Auto-Dial number must be the same as in the incoming route |
 
 @@ incoming-routes | Routing | Incoming routes | Decide who answers calls from outside.
 ![incoming-routes-index](The list of incoming routes)
@@ -320,17 +400,22 @@ You need more than one rule for a normal week. For an office open from 9 to 6, M
 
 To use a rule for only some of your lines, turn on **Apply only to specific incoming routes**.
 
-@@ pbx-extension-modules | Modules | Module marketplace | Extra functions from the MikoPBX marketplace.
-Modules add functions to the PBX. The marketplace belongs to MIKO, the makers of MikoPBX, on which SmartVoIP-PBX is based. Some modules are free and others need a licence from them.
+@@ pbx-extension-modules | Modules | Installed modules | Add functions with modules from Smart IT Solutions.
+Modules add functions to the PBX, such as [Call control](help:call-control) and the [Call centre](help:auto-dialer). Our modules need no licence key and no internet connection.
 
-- The PBX needs internet access to show and install marketplace modules.
-- Registering sends your company's contact details and system information to MIKO.
-- Install a module only if you need it, and make a backup first.
+## Add or update a module
 
-You can also install a module from a file with **Upload new module**. Use only files from a source you trust, because a module has full control of the PBX. Ask us before adding one to a system we support.
+1. Make a [backup](help:backup).
+2. Open **Modules → Installed modules** and click **Upload new module**.
+3. Choose the zip file that you got from us.
+4. Switch the module on.
+
+An update is installed the same way. The settings of the module stay.
+
+> Use only files from a source you trust, because a module has full control of the PBX. Ask us before adding one to a system we support.
 
 @@ call-control | Modules | Call control | Block callers, route important callers, page the office and listen to calls.
-Call control is a SmartVoIP module. If you don't see **Modules → Call control**, ask us for the file, then add it under **Modules → Module marketplace → Upload new module** and switch it on. It needs no licence and no internet connection.
+Call control is a SmartVoIP module. If you don't see **Modules → Call control**, ask us for the file, then add it under **Modules → Installed modules → Upload new module** and switch it on. It needs no licence and no internet connection.
 
 ![call-control](Numbers that are blocked, and callers who go to a chosen person)
 
@@ -376,7 +461,7 @@ Most mobile apps don't answer by themselves. They ring for 15 seconds, and you c
 
 ## Listen to calls
 
-Listening is off until you switch it on.
+Listening is off until you switch it on. With a mouse instead of codes, and to join or take over a call, use the [dashboard](help:smart-dashboard).
 
 1. On the **Settings** tab, turn on **Supervisors may listen to calls**.
 2. On the **Listening** tab, add a supervisor and choose whom he may listen to.
@@ -406,9 +491,16 @@ The call centre module belongs to [SmartVoIP-CC](page:products/cc). It calls the
 1. Open **Modules → Call centre** and click **New campaign**.
 2. Enter a name and choose the queue that talks to the customers.
 3. Choose how to call. See the table below.
-4. Set the number of calls at the same time, the tries per number and the calling hours, then click **Save**.
-5. Click the people button, paste your list or choose a CSV file, and click **Add people**. Each line holds number, name and information for the agent.
+4. Set the number of calls at the same time, the tries per number and the calling hours.
+5. Under **Numbers to call**, type or paste the numbers, or choose a file. Then click **Save**.
 6. Click the green start button.
+
+The list can be in either form:
+
+- One person per line: `03001234567, Ali Raza, Invoice 1204`. The agent sees the name and the information.
+- Only numbers, separated by commas: `03001234567, 03011234567, 03021234567`
+
+From Excel, save the sheet as CSV. Add more people later with the people button in the table.
 
 | How to call | What happens | Good for |
 |---|---|---|
@@ -421,7 +513,7 @@ The dialer never starts more calls than there are free agents or lines. A number
 
 ## People who don't want to be called
 
-Add their numbers on the **Do not call** tab. No campaign calls them. When an agent chooses **Do not call again**, the number is added by itself. The PBX doesn't know PTA's register, so take those numbers out of your list yourself.
+Add their numbers on the **Do not call** tab: type them, paste them or choose a file, one per line or separated by commas. No campaign calls them. **Find** shows whether a number is in the list. When an agent chooses **Do not call again**, the number is added by itself. The PBX doesn't know PTA's register, so take those numbers out of your list yourself.
 
 ## The agent screen
 
@@ -485,21 +577,58 @@ We test each new version and install it for you, or send you the file with instr
 ## Before an update
 
 1. Choose a time when nobody needs the phones.
-2. Make a backup, or ask us to make one.
+2. Make a [backup](help:backup), or ask us to make one.
 3. Note the current version, shown at the bottom right of every page.
 
 If your system runs in a container, see [Update a container](help:update-lxc).
 
 @@ update-lxc | Maintenance | Update a container | For systems that run in Docker or LXC.
-A container isn't updated from its web page. The container is replaced, and your data stays in the storage folders outside it.
+A container isn't updated from its web page. The container is replaced, and your data stays in the storage outside it.
 
-1. Make a backup of the storage folders.
-2. Load the new SmartVoIP-PBX image from us.
-3. Stop and remove the old container. **Don't delete its storage folders.**
-4. Start a new container from the new image with the same storage folders and settings.
-5. Sign in and check the version at the bottom right of the page.
+1. Copy our update file and `smartvoip.sh` to the server.
+2. Sign in to the server as root and run `bash smartvoip.sh update smartvoip-update-2.tar.gz`, with the name of your file.
+3. Wait about two minutes. Phones don't work during this time.
+4. Sign in to the web page and reload it.
 
-Not sure where the storage folders are? Stop and [contact support](page:contact) before you remove anything.
+The tool makes a [backup](help:backup) first. If the new version doesn't start, it starts the old one again.
+
+@@ backup | Maintenance | Backup and restore | Get everything back after a crash.
+The PBX copies its settings every hour, but to its own disk. If that disk fails, those copies are lost too. Use our tool `smartvoip.sh` on the server, and keep a copy on another machine.
+
+It saves settings, modules with their data, call history, recordings, your own sounds and the program itself. Calls go on while it works.
+
+## Save every night
+
+Sign in to the server as root, in the folder with `smartvoip.sh`.
+
+1. Make the first backup: `bash smartvoip.sh backup`
+2. Repeat it every night at 02:30: `bash smartvoip.sh schedule 02:30`
+
+The backups are in `/var/backups/smartvoip`. The last 14 days are kept, and recordings are added to one folder.
+
+## Keep a copy on another machine
+
+For a network disk (NAS) or a USB disk, mount it on the server and add its folder:
+
+`bash smartvoip.sh schedule 02:30 /mnt/nas`
+
+For another Linux server with an SSH key:
+
+`bash smartvoip.sh schedule 02:30 backup@192.168.1.30:/backup/pbx`
+
+Or copy the folder `/var/backups/smartvoip` to your computer with WinSCP once a week.
+
+> The backup contains passwords, phone numbers and recordings. Keep it where only trusted people can open it.
+
+## Restore on a new server
+
+1. Install Linux and Docker, as for a new PBX. Give the server the address of the old one.
+2. Copy the whole backup folder to it, for example to `/root/smartvoip`.
+3. Run `bash /root/smartvoip/smartvoip.sh restore /root/smartvoip`
+
+The newest backup is used. For an older one, add its date: `restore /root/smartvoip 2027-01-15`. The tool stops if a PBX is already there, so it can't overwrite one.
+
+> Try a restore once on a spare computer, without connecting it to your phone lines. A backup that was never tried may not help you.
 
 @@ system-diagnostic | Maintenance | System logs | Collect information about a problem.
 Open **Maintenance → System logs**.
@@ -632,7 +761,7 @@ Ask us before you use this page on a system we support.
 
 Delete a key as soon as it isn't needed.
 
-@@ licensing | System | Licences | Licences for marketplace modules.
-SmartVoIP-PBX itself needs no licence key. The licence page is only for paid modules from the [module marketplace](help:pbx-extension-modules), which belongs to MIKO.
+@@ licensing | System | Licences | No licence key is needed.
+SmartVoIP-PBX and our [modules](help:pbx-extension-modules) need no licence key.
 
 SmartVoIP-PBX includes open-source software under the GNU General Public License. If we delivered a system to you, you can ask us for its source code at [sales@sits.com.pk](mailto:sales@sits.com.pk).

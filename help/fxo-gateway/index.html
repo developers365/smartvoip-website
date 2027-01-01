@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landlines with a Dinstar gateway | SmartVoIP-PBX help</title>
+<meta name="description" content="Connect PTCL lines through an FXO gateway.">
+<meta property="og:title" content="Landlines with a Dinstar gateway | SmartVoIP-PBX help">
+<meta property="og:description" content="Connect PTCL lines through an FXO gateway.">
+<meta property="og:site_name" content="SITS SmartVoIP">
+<meta name="theme-color" content="#1761a0">
+<link rel="canonical" href="https://smartvoip.pk/help/fxo-gateway/">
+<link rel="icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css?v=296b237a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="SITS SmartVoIP home"><img src="../../assets/logo.svg" alt="SmartVoIP" width="132" height="54"></a>
+    <nav aria-label="Main"><a href="../../products/">Products</a><a href="../../features/">Features</a><a href="../../help/" aria-current="page">Help</a><a href="../../contact/">Contact</a></nav>
+    <a class="btn line" href="https://wa.me/923207246862">WhatsApp us</a>
+  </div>
+</header>
+<main id="main">
+<section class="page"><div class="wrap help"><details class="toc"><summary>All help topics</summary><h2>Start here</h2><ul><li><a href="../../help/getting-started/">First setup, step by step</a></li><li><a href="../../help/phones/">Connect a phone</a></li><li><a href="../../help/calling/">Using your phone</a></li><li><a href="../../help/security-checklist/">Security checklist</a></li><li><a href="../../help/troubleshooting/">Solve a problem</a></li><li><a href="../../help/ai-assistant/">AI assistant</a></li><li><a href="../../help/connect-offices/">Connect two offices</a></li></ul><h2>Telephony</h2><ul><li><a href="../../help/extensions/">Extensions</a></li><li><a href="../../help/smart-dashboard/">Dashboard</a></li><li><a href="../../help/call-queues/">Call queues</a></li><li><a href="../../help/ivr-menu/">IVR menu</a></li><li><a href="../../help/conference-rooms/">Conferences</a></li><li><a href="../../help/sound-files/">Sound files</a></li><li><a href="../../help/call-detail-records/">Call history</a></li></ul><h2>Routing</h2><ul><li><a href="../../help/providers/">Telephony providers</a></li><li><a href="../../help/fxo-gateway/" aria-current="page">Landlines with a Dinstar gateway</a></li><li><a href="../../help/incoming-routes/">Incoming routes</a></li><li><a href="../../help/outbound-routes/">Outgoing routes</a></li><li><a href="../../help/off-work-times/">Off-work times</a></li></ul><h2>Modules</h2><ul><li><a href="../../help/pbx-extension-modules/">Installed modules</a></li><li><a href="../../help/call-control/">Call control</a></li><li><a href="../../help/auto-dialer/">Call centre and auto dialer</a></li><li><a href="../../help/dialplan-applications/">Dialplan applications</a></li></ul><h2>Maintenance</h2><ul><li><a href="../../help/update/">PBX update</a></li><li><a href="../../help/update-lxc/">Update a container</a></li><li><a href="../../help/backup/">Backup and restore</a></li><li><a href="../../help/system-diagnostic/">System logs</a></li><li><a href="../../help/storage/">Storage</a></li><li><a href="../../help/restart/">Restart</a></li></ul><h2>Network and firewall</h2><ul><li><a href="../../help/network/">Network interfaces</a></li><li><a href="../../help/firewall/">Network firewall</a></li><li><a href="../../help/fail2-ban/">Intrusion protection</a></li></ul><h2>System</h2><ul><li><a href="../../help/general-settings/">General settings</a></li><li><a href="../../help/time-settings/">Date and time</a></li><li><a href="../../help/mail-settings/">Mail and notifications</a></li><li><a href="../../help/asterisk-managers/">AMI access</a></li><li><a href="../../help/asterisk-rest-users/">ARI access</a></li><li><a href="../../help/custom-files/">System file customization</a></li><li><a href="../../help/api-keys/">API keys</a></li><li><a href="../../help/licensing/">Licences</a></li></ul></details>
+<article><h1>Landlines with a Dinstar gateway</h1><p class="lead">Connect PTCL lines through an FXO gateway.</p><div class="prose" style="margin-top:2rem"><p>These steps are for the Dinstar DAG gateways with FXO ports. The menu names may differ a little on other models and versions. Keep the gateway and the PBX in the same office network, and never open the gateway to the internet.</p>
+<p>In this example the PBX is <code>192.168.1.10</code>, the gateway is <code>192.168.1.20</code> and the landline is <code>0524595511</code>. Use your own values.</p>
+<h2>On the gateway</h2>
+<ol>
+<li>Connect the PTCL cable to an <strong>FXO</strong> port, not FXS, and the network cable to the network port.</li>
+<li>Open the web page of the gateway. Its address and login are on its label or in its manual. Change the password.</li>
+<li>Under <strong>Network</strong>, give it a fixed address.</li>
+<li>Under <strong>Call &amp; Routing → IP Trunk</strong>, add the PBX: address <code>192.168.1.10</code>, port <code>5060</code>. Turn on the heartbeat if it is offered.</li>
+<li>Under <strong>Port Group</strong>, add the FXO ports of your landlines to one group.</li>
+<li>Under <strong>Tel → IP/Tel Routing</strong>, send calls from this port group to the trunk of the PBX.</li>
+<li>Under <strong>IP → Tel Routing</strong>, send calls from the trunk, with any prefix, to the port group.</li>
+<li>In the settings of each FXO port, set <strong>Offhook Auto-Dial</strong> to the number of this landline, <code>0524595511</code>. Without it, callers hear a second dial tone.</li>
+<li>Turn on caller ID detection for the FXO ports.</li>
+<li>Allow the codecs G.711A and G.711U, save, and restart the gateway.</li>
+</ol>
+<h2>On the PBX</h2>
+<ol>
+<li>Open <strong>Routing → Telephony providers → Connect SIP</strong>. Name it "PTCL gateway".</li>
+<li>As <strong>Account type</strong>, choose the one without registration. Enter the address of the gateway, <code>192.168.1.20</code>, and port <code>5060</code>.</li>
+<li>Add an <a href="../../help/incoming-routes/">incoming route</a>: choose this provider, enter <code>0524595511</code> as <strong>Additional number (DID)</strong> and choose who answers.</li>
+<li>Add an <a href="../../help/outbound-routes/">outgoing route</a> through this provider. With one gateway, "begins with <code>0</code>" covers mobiles and other cities. For local numbers without a code, add one for their first digit and length.</li>
+<li>Under <a href="../../help/firewall/">Network firewall</a>, the office network must be allowed.</li>
+</ol>
+<h2>Test</h2>
+<ul>
+<li>Call the landline from a mobile. The person you chose must ring, with the caller's number on the screen.</li>
+<li>Call a mobile from an extension.</li>
+<li>Let the caller hang up first, and check that the line is free again after a few seconds.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th scope="col">Problem</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line stays busy after the caller hangs up</td>
+<td>Busy tone detection of the FXO port. In Pakistan: 400 Hz, half a second on, half a second off</td>
+</tr>
+<tr>
+<td>No caller number</td>
+<td>Caller ID must be active at PTCL. Try detection before and after the ring</td>
+</tr>
+<tr>
+<td>Echo or low sound</td>
+<td>Run the impedance test of the FXO port, then change the gain in small steps</td>
+</tr>
+<tr>
+<td>Nothing arrives at the PBX</td>
+<td>Address and port of the trunk, and the firewall of the PBX</td>
+</tr>
+<tr>
+<td>The call rings at the wrong place</td>
+<td>The Offhook Auto-Dial number must be the same as in the incoming route</td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="intro band">Still stuck? Call support on <a href="tel:+923271909400">0327-1909400</a> or <a href="../../contact/">contact us</a>.</p></article></div></section>
+<script>if(matchMedia('(min-width:861px)').matches)document.querySelector('.toc').open=true</script>
+</main>
+<footer>
+  <div class="wrap">
+    <ul><li><a href="../../products/pbx/">SmartVoIP-PBX</a></li><li><a href="../../products/cc/">SmartVoIP-CC</a></li><li><a href="../../products/cloud/">SmartVoIP-Cloud</a></li><li><a href="../../products/mobile/">SmartVoIP-Mobile</a></li><li><a href="../../products/connect/">SmartVoIP-Connect</a></li><li><a href="../../products/enterprise/">SmartVoIP-Enterprise</a></li></ul>
+    <p>SITS SmartVoIP is a brand of <a href="https://sits.com.pk">Smart IT Solutions</a>, Sialkot, Pakistan.</p>
+    <p>SmartVoIP-PBX is based on MikoPBX and includes other open-source software under the GNU General Public License. Customers can request the source code from <a href="mailto:sales@sits.com.pk">sales@sits.com.pk</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

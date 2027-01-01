@@ -171,6 +171,7 @@ FEATURES = [
     ('For the manager', [
         ('Call recording', 'Record everyone, or only the people you choose.', 'extensions'),
         ('Call history', 'Search every call and play its recording.', 'call-detail-records'),
+        ('Live dashboard', 'See every call, phone and line. Join a call, take it over or end it.', 'smart-dashboard'),
         ('Listening to calls', 'Supervisors you name can listen, and every use is logged.', 'call-control'),
         ('Missed-call emails', 'Know who called, and call them back.', 'mail-settings'),
         ('Choice of phone lines', 'Send each type of call through the line you prefer.', 'outbound-routes'),
@@ -185,6 +186,7 @@ FEATURES = [
         ('Firewall', 'Only the networks you choose can reach the PBX.', 'firewall'),
         ('Intrusion protection', 'Blocks addresses that guess passwords.', 'fail2-ban'),
         ('Staff import', 'Add many extensions at once from a CSV file.', 'extensions'),
+        ('Backup and restore', 'Everything is saved every night and can return on a new server.', 'backup'),
         ('Storage control', 'Choose how long recordings are kept, and move old ones to S3 storage.', 'storage'),
         ('API access', 'Connect a CRM or other program with limited rights.', 'api-keys')]),
 ]
